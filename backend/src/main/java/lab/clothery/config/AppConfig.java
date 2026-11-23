@@ -9,23 +9,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-
-import java.nio.file.Path;
 
 @Configuration
-public class AppConfig implements WebMvcConfigurer {
+public class AppConfig {
     private static final Logger log = LoggerFactory.getLogger(AppConfig.class);
-
-    @Value("${app.upload-dir}") private String uploadDir;
-
-    /** Serve uploaded photos at /uploads/<file>. File names are random UUIDs. */
-    @Override
-    public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/uploads/**")
-                .addResourceLocations(Path.of(uploadDir).toAbsolutePath().toUri().toString());
-    }
 
     /**
      * Makes sure the moderator account exists. It is created on first start; if an account with

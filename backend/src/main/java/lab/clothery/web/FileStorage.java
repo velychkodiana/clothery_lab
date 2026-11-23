@@ -1,27 +1,24 @@
 package lab.clothery.web;
 
-import org.springframework.beans.factory.annotation.Value;
+import lab.clothery.model.StoredImage;
+import lab.clothery.repo.ImageRepo;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
-import org.springframework.http.HttpStatus;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Map;
 import java.util.UUID;
 
+/** Stores uploaded photos in the database (see ImageController for serving them). */
 @Service
 public class FileStorage {
     private static final Map<String, String> ALLOWED = Map.of(
             "image/jpeg", ".jpg", "image/png", ".png", "image/webp", ".webp");
-    private final Path dir;
+    private final ImageRepo images;
 
-    public FileStorage(@Value("${app.upload-dir}") String uploadDir) throws IOException {
-        this.dir = Path.of(uploadDir).toAbsolutePath();
-        Files.createDirectories(dir);
-    }
+    public FileStorage(ImageRepo images) { this.images = images; }
 
     /** Saves an image under a random name. Returns null when no file was sent. */
     public String save(MultipartFile file) throws IOException {
@@ -29,12 +26,11 @@ public class FileStorage {
         String ext = ALLOWED.get(file.getContentType());
         if (ext == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only JPEG, PNG or WebP images");
         String name = UUID.randomUUID() + ext;
-        file.transferTo(dir.resolve(name));
+        images.save(new StoredImage(name, file.getContentType(), file.getBytes()));
         return name;
     }
 
     public void delete(String name) {
-        if (name == null) return;
-        try { Files.deleteIfExists(dir.resolve(name)); } catch (IOException ignored) {}
+        if (name != null) images.deleteById(name);
     }
 }
