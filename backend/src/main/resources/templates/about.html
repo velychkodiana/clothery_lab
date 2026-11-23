@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Clothery</title>
+  <link rel="stylesheet" href="/about.css">
+</head>
+<body>
+  <main>
+    <h1>Clothery</h1>
+    <p>A digital wardrobe: upload photos of your clothes, build outfits and get a suggestion for today's weather.</p>
+    <p>Study project for the Web Technologies course: Spring Boot API with a React frontend.</p>
+
+    <h2>Right now</h2>
+    <ul>
+      <li><strong th:text="${users}">0</strong> registered users</li>
+      <li><strong th:text="${items}">0</strong> clothing items</li>
+      <li><strong th:text="${outfits}">0</strong> outfits</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>Diana Velychko, Taras Shevchenko National University of Kyiv, Faculty of Computer Science and Cybernetics.</p>
+    <p><a href="/swagger-ui.html">API documentation</a></p>
+  </main>
+</body>
+</html>
