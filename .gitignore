@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+target/
+data/
+uploads/
+.idea/
+*.iml
+.DS_Store
+perf/results/
