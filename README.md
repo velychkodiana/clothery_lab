@@ -67,6 +67,10 @@ All routes except register, login, health, uploads, `/about` and Swagger need `A
 Users can share outfits to the community; other users report abuse; the moderator reviews reports, hides outfits and blocks users. Role and blocked status are read from the database on every request, so a block applies immediately.
 Passwords are BCrypt hashes, logins are limited to 5 failed attempts per 5 minutes, uploads are checked by their real file signature, and the API sends CSP, referrer and framing headers.
 
+## About page
+
+The server-rendered page is at `/about` on the API (http://localhost:8080/about locally, https://clothery-api.onrender.com/about hosted). It shows the project description and live counts of users, items and outfits from the database. The React app links to it from the login screen and from the footer (`frontend/src/App.jsx`, `frontend/src/components/Auth.jsx`).
+
 ## Hosted version
 
-Frontend https://clothery-lab.pages.dev, API https://clothery-api.onrender.com. The free Render plan sleeps after about 15 minutes idle (first request can take a couple of minutes) and its free database expires after 30 days; see `docs/DEPLOY.md`.
+Frontend https://clothery-lab.pages.dev, API https://clothery-api.onrender.com. The free Render plan sleeps after about 15 minutes idle (first request can take a couple of minutes) and its free database expires after 30 days
